@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabin Kumar D.C | Computer Engineering & Web/DevOps Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* Dynamic Theme Variables (Updated via JS Color Switcher) */
+    :root {
+      --accent: #10b981;
+      --accent-light: #34d399;
+      --accent-dark: #059669;
+      --accent-glow: rgba(16, 185, 129, 0.28);
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --bg-base: #060a10;
+      --bg-surface: #0b111b;
+      --bg-card: #0e1623;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      /* Subtle dotted grid background matching reference */
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ambient Hero Glow behind portrait */
+    .hero-ambient-glow {
+      background: radial-gradient(circle at 50% 42%, var(--accent-glow) 0%, rgba(6, 10, 16, 0) 64%);
+      transition: background 0.4s ease;
+    }
+
+    /* Accent Dynamic Utilities */
+    .text-accent {
+      color: var(--accent);
+      transition: color 0.3s ease;
+    }
+
+    .bg-accent {
+      background-color: var(--accent);
+      transition: background-color 0.3s ease;
+    }
+
+    .border-accent {
+      border-color: var(--accent);
+      transition: border-color 0.3s ease;
+    }
+
+    .accent-gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Portrait Frame matching reference with top-break visual effect */
+    .portrait-ring {
+      position: relative;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 38px var(--accent-glow), inset 0 0 26px var(--accent-soft);
+      background: radial-gradient(circle at 50% 35%, var(--accent-soft), #070c14 75%);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Typing Cursor Animation */
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.4em;
+      background-color: var(--accent);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Glassmorphic Cards */
+    .glass-card {
+      background: rgba(14, 22, 35, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px -10px var(--accent-glow);
+    }
+
+    /* Nav Active Link Indicator */
+    .nav-link {
+      position: relative;
+      color: #cbd5e1;
+      transition: color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 999px;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060a10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Swatch Active Ring */
+    .swatch-btn.active {
+      outline: 2.5px solid #ffffff;
+      outline-offset: 2px;
+      transform: scale(1.14);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-white">
+
+  <!-- ==================== STICKY HEADER NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#060a10]/85 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white flex items-center">
+        Rabin<span class="text-accent">.</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#resume" class="nav-link">Resume</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 hover:text-white focus:outline-none">
+        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0a1019] border-b border-white/10 px-6 py-4 space-y-3">
+      <a href="#home" class="mobile-nav-link block py-2 text-sm font-medium text-accent">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">About</a>
+      <a href="#services" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">Services</a>
+      <a href="#skills" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">Skills</a>
+      <a href="#resume" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">Resume</a>
+      <a href="#projects" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">Projects</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-sm font-medium text-slate-300 hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 hero-ambient-glow">
+    <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+
+      <!-- Circular Glowing Portrait Frame (Matches Reference Style) -->
+      <div class="relative mb-8 group">
+        <div class="portrait-ring w-52 h-52 sm:w-64 sm:h-64 rounded-full flex items-end justify-center overflow-visible relative">
+          <!-- Developer SVG Avatar (Replaceable with <img src="your-photo.jpg" ...> anytime) -->
+          <div class="w-full h-[112%] -mt-6 rounded-b-full overflow-hidden flex items-end justify-center pointer-events-none select-none">
+            <img src="./rabu.png" alt="Rabin Kumar D.C" class="w-full h-full object-cover object-top" />
+              <defs>
+                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e2a77f" />
+                  <stop offset="100%" stop-color="#c6865c" />
+                </linearGradient>
+              </defs>
+              <!-- Shoulders / Casual Hoodie & Flannel Jacket -->
+              <path d="M42 275 C45 215, 82 192, 130 192 C178 192, 215 215, 218 275 Z" fill="url(#shirtGrad)" stroke="#334155" stroke-width="2"/>
+              <!-- Inner T-shirt -->
+              <path d="M104 193 L130 232 L156 193 Z" fill="#f8fafc"/>
+              <!-- Subtle Check Pattern Lines on Jacket -->
+              <path d="M75 205 L68 272 M185 205 L192 272 M56 238 L204 238" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+              <!-- Neck -->
+              <rect x="114" y="156" width="32" height="42" rx="12" fill="url(#skinGrad)"/>
+              <!-- Head -->
+              <rect x="92" y="84" width="76" height="90" rx="36" fill="url(#skinGrad)"/>
+              <!-- Ears -->
+              <circle cx="91" cy="130" r="8" fill="#c6865c"/>
+              <circle cx="169" cy="130" r="8" fill="#c6865c"/>
+              <!-- Modern Textured Hair -->
+              <path d="M88 118 C84 74, 108 56, 134 58 C162 56, 178 76, 172 118 C168 96, 156 86, 132 88 C108 86, 94 96, 88 118 Z" fill="#111827"/>
+              <path d="M100 66 Q128 46 158 66 Q142 76 115 74 Z" fill="#1f2937"/>
+              <!-- Eyebrows & Eyes -->
+              <path d="M105 116 Q114 112 122 116" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M138 116 Q146 112 155 116" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="114" cy="125" r="3.5" fill="#0f172a"/>
+              <circle cx="146" cy="125" r="3.5" fill="#0f172a"/>
+              <!-- Confident Smile -->
+              <path d="M118 148 Q130 158 142 148" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <!-- Subtle Tech Badge on Jacket -->
+              <rect x="152" y="224" width="24" height="10" rx="3" fill="#10b981" opacity="0.85"/>
+            </svg>
+          </div>
+        </div>
+        <!-- Floating Status Pill -->
+        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#0b111b] border border-white/10 px-3.5 py-1 rounded-full flex items-center gap-2 shadow-lg whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+          <span class="text-xs font-mono text-slate-300">Open to Internships & Collab</span>
+        </div>
+      </div>
+
+      <!-- Greeting Subtitle -->
+      <p class="text-slate-300 text-base sm:text-lg font-medium mb-2 tracking-wide">
+        Hello, I'm
+      </p>
+
+      <!-- Main Hero Name (Matching Reference Bold Typography) -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+        Rabin <span class="accent-gradient-text">Kumar D.C</span>
+      </h1>
+
+      <!-- Animated Typing Role Line with Glowing Vertical Bar -->
+      <div class="h-9 sm:h-11 flex items-center justify-center mb-5">
+        <span id="typing-text" class="text-lg sm:text-2xl font-mono font-semibold text-slate-200"></span>
+        <span class="typing-cursor"></span>
+      </div>
+
+      <!-- Concise Bio Tagline -->
+      <p class="max-w-2xl mx-auto text-slate-400 text-sm sm:text-base md:text-lg leading-relaxed mb-8 px-2">
+        I build fast, responsive web applications and system tools using
+        <span class="text-slate-200 font-medium">HTML5</span>,
+        <span class="text-slate-200 font-medium">CSS3</span>,
+        <span class="text-slate-200 font-medium">JavaScript</span>,
+        <span class="text-slate-200 font-medium">C/C++</span>, and modern
+        <span class="text-slate-200 font-medium">DevOps</span> workflows.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+        <a href="#projects" class="bg-accent hover:opacity-90 text-[#04100a] font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-lg flex items-center gap-2">
+          <span>View Projects</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <button id="download-cv-btn" class="bg-white/5 hover:bg-white/10 border border-white/15 hover:border-accent text-white font-semibold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-all flex items-center gap-2">
+          <i class="fa-solid fa-download text-accent"></i>
+          <span>Download CV</span>
+        </button>
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex items-center justify-center gap-4">
+        <a href="https://github.com/rabin-creator" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+           class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-accent hover:border-accent transition-all">
+          <i class="fa-brands fa-github text-lg"></i>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+           class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-accent hover:border-accent transition-all">
+          <i class="fa-brands fa-linkedin-in text-lg"></i>
+        </a>
+        <a href="mailto:rabin.dc@example.com" aria-label="Email"
+           class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-accent hover:border-accent transition-all">
+          <i class="fa-solid fa-envelope text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Who I Am</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">About <span class="text-accent">Me</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Bio Narrative -->
+        <div class="lg:col-span-7 space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+          <h3 class="text-xl sm:text-2xl font-bold text-white">
+            Computer Engineering Student & Passionate Builder
+          </h3>
+          <p>
+            I'm <strong class="text-white">Rabin Kumar D.C</strong>, an undergraduate Computer Engineering student at
+            <span class="text-accent font-medium">Far Western University</span> in Mahendranagar, Nepal. I bridge the gap between low-level computer architecture and modern, responsive frontend web applications.
+          </p>
+          <p>
+            Whether I'm simulating a 5-stage RISC CPU pipeline in JavaScript, building clean personal finance dashboards, or practicing daily C++ Object-Oriented Programming and Git workflows, I love turning complex logic into intuitive user experiences.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-location-dot text-accent"></i>
+              <span>Mahendranagar, Nepal</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-graduation-cap text-accent"></i>
+              <span>B.E. Computer Engineering</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i class="fa-brands fa-github text-accent"></i>
+              <span>github.com/rabin-creator</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-code-branch text-accent"></i>
+              <span>Web Dev & DevOps Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Stats Cards -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="glass-card p-6 rounded-2xl flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-2xl shrink-0">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">10+</div>
+              <div class="text-sm text-slate-400">Web & System Projects Built</div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-2xl shrink-0">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">45+ Days</div>
+              <div class="text-sm text-slate-400">Consistent C++ OOP & Coding Streak</div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl flex items-center gap-5 sm:col-span-2 lg:col-span-1">
+            <div class="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-2xl shrink-0">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black text-white">Web & DevOps</div>
+              <div class="text-sm text-slate-400">Frontend Engineering & CI/CD Workflows</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5 bg-[#070c14]/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">What I Do</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">My <span class="text-accent">Services</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-13 h-13 w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-xl mb-6">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Frontend Web Development</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Designing and coding fast, mobile-first, interactive web interfaces using semantic HTML5, modern CSS3/Tailwind, and clean ES6+ JavaScript.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-accent">
+            HTML5 • CSS3 • JavaScript • UI/UX
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-xl mb-6">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">System & Algorithm Programming</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Building structured software solutions in C and C++, implementing data structures, low-level assembly logic, and interactive hardware/CPU architecture simulators.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-accent">
+            C • C++ OOP • Data Structures • COA
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-xl mb-6">
+              <i class="fa-solid fa-code-merge"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">DevOps & Version Control</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Managing clean Git repositories, resolving branch/merge workflows, visualizing CI/CD deployment pipelines, and automating terminal tasks on Linux & PowerShell.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-accent">
+            Git • GitHub • CI/CD HUDs • Linux CLI
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Technical Stack</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">My <span class="text-accent">Skills</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Category 1: Web Technologies -->
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-globe text-accent text-lg"></i>
+            <h3 class="text-lg font-bold text-white">Web Technologies</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">HTML5 & Semantic Markup</span>
+                <span class="text-accent font-mono">95%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 95%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">CSS3, Flexbox, Grid & Tailwind</span>
+                <span class="text-accent font-mono">90%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">JavaScript (ES6+ & DOM)</span>
+                <span class="text-accent font-mono">85%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">Responsive Design</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">Figma UI/UX</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">LocalStorage API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Programming & Core CS -->
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-terminal text-accent text-lg"></i>
+            <h3 class="text-lg font-bold text-white">Programming & Core CS</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">C++ (Object-Oriented Programming)</span>
+                <span class="text-accent font-mono">88%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">C Programming & Memory Logic</span>
+                <span class="text-accent font-mono">86%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 86%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">Computer Architecture & Assembly</span>
+                <span class="text-accent font-mono">82%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 82%"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">8085 / 8086 ASM</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">Data Structures</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">RISC Pipelines</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Tools & DevOps -->
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="flex items-center gap-3 mb-6">
+            <i class="fa-solid fa-gears text-accent text-lg"></i>
+            <h3 class="text-lg font-bold text-white">Tools & DevOps</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">Git & GitHub Collaboration</span>
+                <span class="text-accent font-mono">92%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 92%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">Linux Shell & PowerShell CLI</span>
+                <span class="text-accent font-mono">80%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 80%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1.5">
+                <span class="text-slate-200">VS Code & Circuit Simulation</span>
+                <span class="text-accent font-mono">90%</span>
+              </div>
+              <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                <div class="bg-accent h-full rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">VS Code</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">Logisim</span>
+              <span class="px-2.5 py-1 text-xs rounded-md bg-white/5 border border-white/10 text-slate-300">CI/CD Concepts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESUME SECTION ==================== -->
+  <section id="resume" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5 bg-[#070c14]/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">My Journey</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Education & <span class="text-accent">Milestones</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Education Column -->
+        <div>
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-graduation-cap text-accent"></i>
+            <span>Education</span>
+          </h3>
+          <div class="space-y-6 border-l-2 border-white/10 pl-6 ml-2">
+            <div class="relative glass-card p-6 rounded-2xl">
+              <span class="w-3.5 h-3.5 rounded-full bg-accent absolute -left-[32px] top-7 ring-4 ring-[#060a10]"></span>
+              <span class="text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md">2023 — Present</span>
+              <h4 class="text-lg font-bold text-white mt-3">Bachelor of Computer Engineering</h4>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">Far Western University (FWU) • Mahendranagar</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Focusing on Computer Organization & Architecture, Object-Oriented Programming in C++, Data Structures, Microprocessors, and Software Engineering.
+              </p>
+            </div>
+
+            <div class="relative glass-card p-6 rounded-2xl">
+              <span class="w-3.5 h-3.5 rounded-full bg-accent absolute -left-[32px] top-7 ring-4 ring-[#060a10]"></span>
+              <span class="text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md">2021 — 2023</span>
+              <h4 class="text-lg font-bold text-white mt-3">Higher Secondary Education (+2 Science)</h4>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">Sudurpashchim Province, Nepal</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Completed higher secondary studies with major focus in Physics, Mathematics, and foundational Computer Science.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience & Milestones Column -->
+        <div>
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2.5">
+            <i class="fa-solid fa-trophy text-accent"></i>
+            <span>Experience & Milestones</span>
+          </h3>
+          <div class="space-y-6 border-l-2 border-white/10 pl-6 ml-2">
+            <div class="relative glass-card p-6 rounded-2xl">
+              <span class="w-3.5 h-3.5 rounded-full bg-accent absolute -left-[32px] top-7 ring-4 ring-[#060a10]"></span>
+              <span class="text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md">2026</span>
+              <h4 class="text-lg font-bold text-white mt-3">Hackathon Participant & Team Builder</h4>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">Tech & Innovation Hackathon 2026</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Collaborated under tight deadlines to prototype user-centric web applications, rapidly iterating UI wireframes and interactive frontend logic.
+              </p>
+            </div>
+
+            <div class="relative glass-card p-6 rounded-2xl">
+              <span class="w-3.5 h-3.5 rounded-full bg-accent absolute -left-[32px] top-7 ring-4 ring-[#060a10]"></span>
+              <span class="text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md">Ongoing</span>
+              <h4 class="text-lg font-bold text-white mt-3">Open Source & Daily GitHub Contributor</h4>
+              <p class="text-sm text-slate-300 font-medium mt-0.5">@rabin-creator • 45+ Day Coding Streak</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Maintaining structured repositories for interactive CPU simulators, DevOps telemetry dashboards, Expense Tracker Pro, and daily C++ OOP challenges.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Portfolio Showcase</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Featured <span class="text-accent">Projects</span></h2>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-accent text-[#04100a] transition-all">
+          All Projects (5)
+        </button>
+        <button data-filter="web" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-accent transition-all">
+          Web Apps
+        </button>
+        <button data-filter="systems" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-accent transition-all">
+          Systems & DevOps
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS for clean modal previews & filtering -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-white/5 bg-[#070c14]/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-accent">Get In Touch</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Contact <span class="text-accent">Me</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 space-y-5">
+          <h3 class="text-2xl font-bold text-white">Let's build something together!</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Whether you have a project idea, internship opportunity, or want to collaborate on web development and DevOps tools, feel free to send a message.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+              <div class="w-11 h-11 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Location</div>
+                <div class="text-sm font-semibold text-white">Mahendranagar, Sudurpashchim, Nepal</div>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+              <div class="w-11 h-11 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">GitHub Profile</div>
+                <a href="https://github.com/rabin-creator" target="_blank" class="text-sm font-semibold text-white hover:text-accent transition-colors">
+                  github.com/rabin-creator
+                </a>
+              </div>
+            </div>
+
+            <div class="glass-card p-4 rounded-xl flex items-center gap-4">
+              <div class="w-11 h-11 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-accent">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Email</div>
+                <div class="text-sm font-semibold text-white">rabin.dc@fwu.edu.np</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="glass-card p-6 sm:p-8 rounded-2xl space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-medium text-slate-300 mb-2">Your Name</label>
+                <input type="text" id="name" required placeholder="Admin"
+                       class="w-full px-4 py-3 rounded-xl bg-[#060a10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent transition-colors" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-medium text-slate-300 mb-2">Your Email</label>
+                <input type="email" id="email" required placeholder="name@example.com"
+                       class="w-full px-4 py-3 rounded-xl bg-[#060a10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-medium text-slate-300 mb-2">Message</label>
+              <textarea id="message" rows="4" required placeholder="Tell me about your project or opportunity..."
+                        class="w-full px-4 py-3 rounded-xl bg-[#060a10] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto bg-accent hover:opacity-90 text-[#04100a] font-bold px-8 py-3.5 rounded-xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-8 px-5 border-t border-white/5 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-bold text-white text-base">
+        Rabin<span class="text-accent">.</span>
+      </div>
+      <p>
+        Built with <span class="text-accent">♥</span> by <strong class="text-slate-200">Rabin Kumar D.C</strong> • © 2026 All Rights Reserved.
+      </p>
+      <a href="#home" class="text-slate-400 hover:text-accent transition-colors flex items-center gap-1.5">
+        <span>Back to top</span>
+        <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING ACCENT COLOR SWITCHER (Bottom-Right like Reference) ==================== -->
+  <div id="theme-switcher" aria-label="Accent Color Switcher"
+       class="fixed bottom-5 right-5 z-50 bg-[#0b111b]/90 backdrop-blur-md border border-white/15 px-3 py-2 rounded-full shadow-2xl flex items-center gap-2.5">
+    <button class="swatch-btn active w-5 h-5 rounded-full transition-transform" data-color="#10b981" data-light="#34d399" data-glow="rgba(16, 185, 129, 0.28)" data-soft="rgba(16, 185, 129, 0.12)" style="background-color: #10b981;" title="Emerald Green"></button>
+    <button class="swatch-btn w-5 h-5 rounded-full transition-transform" data-color="#3b82f6" data-light="#60a5fa" data-glow="rgba(59, 130, 246, 0.28)" data-soft="rgba(59, 130, 246, 0.12)" style="background-color: #3b82f6;" title="Electric Blue"></button>
+    <button class="swatch-btn w-5 h-5 rounded-full transition-transform" data-color="#8b5cf6" data-light="#a78bfa" data-glow="rgba(139, 92, 246, 0.28)" data-soft="rgba(139, 92, 246, 0.12)" style="background-color: #8b5cf6;" title="Indigo Purple"></button>
+    <button class="swatch-btn w-5 h-5 rounded-full transition-transform" data-color="#06b6d4" data-light="#22d3ee" data-glow="rgba(6, 182, 212, 0.28)" data-soft="rgba(6, 182, 212, 0.12)" style="background-color: #06b6d4;" title="Cyan Teal"></button>
+    <button class="swatch-btn w-5 h-5 rounded-full transition-transform" data-color="#f59e0b" data-light="#fbbf24" data-glow="rgba(245, 158, 11, 0.28)" data-soft="rgba(245, 158, 11, 0.12)" style="background-color: #f59e0b;" title="Amber Orange"></button>
+    <button class="swatch-btn w-5 h-5 rounded-full transition-transform" data-color="#f43f5e" data-light="#fb7185" data-glow="rgba(244, 63, 94, 0.28)" data-soft="rgba(244, 63, 94, 0.12)" style="background-color: #f43f5e;" title="Rose Coral"></button>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0e1623] border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-7 relative shadow-2xl">
+      <button id="close-modal-btn" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-badge" class="inline-block text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md mb-3"></div>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mb-3"></h3>
+      <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+      <div class="mb-5">
+        <div class="text-xs font-mono uppercase text-slate-400 mb-2">Key Highlights</div>
+        <ul id="modal-features" class="space-y-1.5 text-xs sm:text-sm text-slate-300"></ul>
+      </div>
+      <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+      <div class="flex items-center gap-3">
+        <a id="modal-github-link" href="https://github.com/rabin-creator" target="_blank" rel="noopener noreferrer"
+           class="flex-1 bg-accent hover:opacity-90 text-[#04100a] font-bold py-3 rounded-xl text-sm text-center transition-all flex items-center justify-center gap-2">
+          <i class="fa-brands fa-github"></i>
+          <span>View Source on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 right-5 z-50 translate-x-[140%] transition-transform duration-300 bg-[#0e1623] border border-accent text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+    <i class="fa-solid fa-circle-check text-accent text-base"></i>
+    <span id="toast-msg">Action completed!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Portfolio Projects Data (Rabin's Real GitHub Repositories)
+    const projectsData = [
+      {
+        id: 1,
+        title: "Expense Tracker Pro",
+        category: "web",
+        categoryLabel: "Web App",
+        icon: "fa-wallet",
+        summary: "Personal finance & monthly budget manager with category analytics, CSV ledger export, and persistent localStorage.",
+        features: [
+          "Set custom monthly spending limits with live progress bar",
+          "Track Income vs. Expenses across categorized transactions",
+          "Instant edit/delete controls & 1-click CSV export"
+        ],
+        tags: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+        github: "https://github.com/rabin-creator/Dev/tree/main/Expensetracker"
+      },
+      {
+        id: 2,
+        title: "5-Stage RISC CPU Pipeline & ALU Simulator",
+        category: "systems",
+        categoryLabel: "Systems / COA",
+        icon: "fa-microchip",
+        summary: "Interactive Computer Organization & Architecture HUD visualizing IF-ID-EX-MEM-WB stages, register file (R0-R7), and instruction queue.",
+        features: [
+          "Step-by-step clock cycle execution & auto-play mode",
+          "Real-time Register File (R0–R7) hex & decimal updates",
+          "Live ALU & Data Hazard execution logging terminal"
+        ],
+        tags: ["COA", "JavaScript", "RISC Architecture", "HTML/CSS"],
+        github: "https://github.com/rabin-creator/Dev/tree/main/CPU-pipeline-project"
+      },
+      {
+        id: 3,
+        title: "DevOps System Monitor & CI/CD HUD",
+        category: "systems",
+        categoryLabel: "DevOps / Dashboard",
+        icon: "fa-server",
+        summary: "Real-time server telemetry HUD and automated 4-stage CI/CD deployment pipeline visualizer with Docker container management.",
+        features: [
+          "Live simulated CPU, RAM & Disk I/O telemetry gauges",
+          "Interactive Docker container spawn & kill/start controls",
+          "Automated 4-stage CI/CD pipeline runner with terminal logs"
+        ],
+        tags: ["DevOps", "CI/CD", "JavaScript", "CSS Grid"],
+        github: "https://github.com/rabin-creator/Dev/tree/main/devops-dashboard"
+      },
+      {
+        id: 4,
+        title: "Git Branch & Merge Sandbox",
+        category: "systems",
+        categoryLabel: "Developer Tool",
+        icon: "fa-code-branch",
+        summary: "Beginner-friendly interactive visual sandbox for practicing Git branching, committing, and merging workflows safely.",
+        features: [
+          "Visual commit graph & active branch pointer tracking",
+          "Simulated merge conflict workflow & history inspection",
+          "Interactive terminal-inspired controls for Git commands"
+        ],
+        tags: ["Git", "Version Control", "HTML5", "JavaScript"],
+        github: "https://github.com/rabin-creator/Dev/tree/main/git"
+      },
+      {
+        id: 5,
+        title: "JS Productivity & Utility Suite",
+        category: "web",
+        categoryLabel: "Web Suite",
+        icon: "fa-layer-group",
+        summary: "Collection of fast, responsive mini web apps including Quick Notes, Secure Password Generator, Filterable Gallery, and Stopwatch.",
+        features: [
+          "Persistent Quick Notes & dynamic Gallery filtering",
+          "Customizable Password Generator with clipboard copy",
+          "Precision Stopwatch & Tip Calculator utilities"
+        ],
+        tags: ["JavaScript ES6+", "DOM API", "CSS3", "Responsive UI"],
+        github: "https://github.com/rabin-creator/Dev/tree/main/localstorage-practice.html"
+      }
+    ];
+
+    // 2. Render Projects Grid
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'all') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      filtered.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl p-6 flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-accent text-lg">
+                <i class="fa-solid ${project.icon}"></i>
+              </div>
+              <span class="text-xs font-mono text-accent bg-white/5 px-2.5 py-1 rounded-md border border-white/5">
+                ${project.categoryLabel}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">${project.title}</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">${project.summary}</p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${project.tags.map(tag => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/5">${tag}</span>`).join('')}
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-white/5">
+              <button onclick="openProjectModal(${project.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye text-accent"></i>
+                <span>Details</span>
+              </button>
+              <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-accent text-[#04100a] text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+                <i class="fa-brands fa-github"></i>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // Filter Buttons Logic
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-accent', 'text-[#04100a]');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        btn.classList.add('bg-accent', 'text-[#04100a]');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // 3. Project Modal Logic
+    const modal = document.getElementById('project-modal');
+    function openProjectModal(id) {
+      const p = projectsData.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-badge').textContent = p.categoryLabel;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.summary;
+      document.getElementById('modal-features').innerHTML = p.features
+        .map(f => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs"></i><span>${f}</span></li>`)
+        .join('');
+      document.getElementById('modal-tags').innerHTML = p.tags
+        .map(t => `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-white/5 text-slate-300 border border-white/10">${t}</span>`)
+        .join('');
+      document.getElementById('modal-github-link').href = p.github;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    // 4. Typing Role Animation
+    const roles = [
+      "Computer Engineering Student",
+      "Frontend Web Developer",
+      "DevOps Enthusiast",
+      "C/C++ Programmer"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function typeLoop() {
+      const currentRole = roles[roleIdx];
+      if (isDeleting) {
+        typingEl.textContent = currentRole.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        typingEl.textContent = currentRole.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 42 : 85;
+      if (!isDeleting && charIdx === currentRole.length) {
+        speed = 1800; // Pause at full word
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 350;
+      }
+      setTimeout(typeLoop, speed);
+    }
+
+    // 5. Dynamic Accent Color Switcher
+    const swatches = document.querySelectorAll('.swatch-btn');
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        swatches.forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+
+        const root = document.documentElement.style;
+        root.setProperty('--accent', swatch.dataset.color);
+        root.setProperty('--accent-light', swatch.dataset.light);
+        root.setProperty('--accent-glow', swatch.dataset.glow);
+        root.setProperty('--accent-soft', swatch.dataset.soft);
+      });
+    });
+
+    // 6. Toast Notification Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-x-[140%]');
+      setTimeout(() => {
+        toast.classList.add('translate-x-[140%]');
+      }, 3200);
+    }
+
+    // 7. Interactive Form & CV Download Feedback
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`Thanks ${name}! Your message has been sent to Rabin.`);
+      e.target.reset();
+    });
+
+    document.getElementById('download-cv-btn').addEventListener('click', () => {
+      showToast("Preparing Rabin Kumar D.C's Resume (PDF)...");
+    });
+
+    // 8. Mobile Navigation Toggle & Scroll Spy
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.classList.toggle('fa-bars');
+      mobileMenuIcon.classList.toggle('fa-xmark');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.add('fa-bars');
+        mobileMenuIcon.classList.remove('fa-xmark');
+      });
+    });
+
+    // Active Section Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Initialize on Window Load
+    window.onload = function () {
+      renderProjects('all');
+      typeLoop();
+    };
+  </script>
+</body>
+</html>
